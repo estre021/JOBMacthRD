@@ -1,0 +1,236 @@
+<div class="container">
+    <h1 style="text-align: center; margin: 40px 0;"> Crea tu cuenta en JobMatchRD</h1>
+    
+    <div class="selector">
+        <button id="btnTrabajador" class="btn-selector active">
+            <div style="margin-bottom: 8px; color: var(--primary);">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            </div>
+            <div><strong>TRABAJADOR</strong></div>
+            <small>Busco empleo</small>
+        </button>
+        <button id="btnEmpresa" class="btn-selector">
+            <div style="margin-bottom: 8px; color: var(--primary);">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect><path d="M9 22v-4h6v4"></path><path d="M8 6h.01"></path><path d="M16 6h.01"></path><path d="M12 6h.01"></path><path d="M12 10h.01"></path><path d="M12 14h.01"></path><path d="M16 10h.01"></path><path d="M16 14h.01"></path><path d="M8 10h.01"></path><path d="M8 14h.01"></path></svg>
+            </div>
+            <div><strong>EMPRESA</strong></div>
+            <small>Busco talento</small>
+        </button>
+    </div>
+
+    <div id="formTrabajador" class="formulario">
+        <h2 style="margin-bottom: 24px;">Datos personales</h2>
+        <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px;">
+            <a href="/api/auth/linkedin" style="display: flex; align-items: center; justify-content: center; gap: 10px; background: #0077b5; color: white; text-decoration: none; padding: 12px; border-radius: 8px; font-weight: 600;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                Registrarme con LinkedIn (Automático)
+            </a>
+            <a href="/api/auth/google" style="display: flex; align-items: center; justify-content: center; gap: 10px; background: white; border: 1px solid #ddd; color: #444; text-decoration: none; padding: 12px; border-radius: 8px; font-weight: 600;">
+                <svg width="24" height="24" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+                Registrarme con Google
+            </a>
+            <a href="/api/auth/github" style="display: flex; align-items: center; justify-content: center; gap: 10px; background: #24292e; color: white; text-decoration: none; padding: 12px; border-radius: 8px; font-weight: 600;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                Registrarme con GitHub
+            </a>
+        </div>
+        
+        <div style="text-align: center; margin: 20px 0; color: #666; font-size: 14px; position: relative;">
+            <div style="border-top: 1px solid #eaeaea; position: absolute; top: 50%; width: 100%; z-index: 1;"></div>
+            <span style="background: white; padding: 0 10px; position: relative; z-index: 2;">O usando formulario (Manual)</span>
+        </div>
+
+        <form id="formTrabajadorSubmit">
+            <div class="campo"><label>Nombre completo *</label><input type="text" name="nombre" required></div>
+            <div class="campo"><label>Correo electrónico *</label><input type="email" name="email" required></div>
+            <div class="campo"><label>Cédula (000-0000000-0) *</label><input type="text" name="cedula" required placeholder="001-1234567-8"></div>
+            <div class="campo"><label>Teléfono (809-555-1234)</label><input type="tel" name="telefono" placeholder="809-555-1234"></div>
+            <div class="campo"><label>Profesión *</label><input type="text" name="profesion" required></div>
+            <div class="campo"><label>Años de experiencia</label><input type="number" name="experiencia"></div>
+            <div class="campo"><label>Habilidades (separadas por coma)</label><input type="text" name="habilidades" placeholder="JavaScript, Node.js, React"></div>
+            <div class="campo"><label>Ubicación</label><input type="text" name="ubicacion" placeholder="Santo Domingo"></div>
+            <button type="submit" class="btn-submit">Registrarme como Trabajador</button>
+        </form>
+        <div id="mensajeTrabajador"></div>
+    </div>
+
+    <div id="formEmpresa" class="formulario" style="display:none;">
+        <h2 style="margin-bottom: 24px;">Datos de la empresa</h2>
+        <form id="formEmpresaSubmit">
+            <div class="campo">
+                <label>RNC (9 u 11 dígitos) *</label>
+                <div style="display: flex; gap: 10px;">
+                    <input type="text" id="input-rnc" name="rnc" maxlength="11" required placeholder="Ej: 101010626" style="flex: 1;">
+                    <button type="button" id="btn-validar-rnc" class="btn-submit" style="margin-top: 0; padding: 10px 20px; display: flex; align-items: center; justify-content: center; gap: 6px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg> Validar en DGII</button>
+                </div>
+                <div id="rnc-status" style="margin-top: 8px; font-size: 14px; font-weight: bold;"></div>
+            </div>
+            <div class="campo"><label>Razón Social (Autocompletado) *</label><input type="text" id="input-nombre-empresa" name="nombre_empresa" required readonly style="background: var(--light); color: var(--gray);"></div>
+            <div class="campo"><label>Email corporativo *</label><input type="email" name="email_empresa" required></div>
+            <div class="campo"><label>Teléfono *</label><input type="tel" name="telefono" required></div>
+            <div class="campo"><label>Dirección fiscal</label><input type="text" name="direccion"></div>
+            <div class="campo">
+                <label>Sector</label>
+                <select name="sector" id="input-sector">
+                    <option value="Tecnología">Tecnología</option><option value="Salud">Salud</option><option value="Construcción">Construcción</option>
+                    <option value="Educación">Educación</option><option value="Servicios">Servicios</option><option value="Comercio">Comercio</option>
+                    <option value="Finanzas">Finanzas</option><option value="Telecomunicaciones">Telecomunicaciones</option>
+                </select>
+            </div>
+            <div class="campo"><label>Descripción de la empresa</label><textarea name="descripcion" rows="3"></textarea></div>
+            <button type="submit" id="btn-submit-empresa" class="btn-submit" disabled style="opacity: 0.5; cursor: not-allowed;">Registrar Empresa</button>
+        </form>
+        <div id="mensajeEmpresa"></div>
+    </div>
+</div>
+
+<script>
+    const btnT = document.getElementById('btnTrabajador');
+    const btnE = document.getElementById('btnEmpresa');
+    const formT = document.getElementById('formTrabajador');
+    const formE = document.getElementById('formEmpresa');
+    
+    btnT.onclick = () => {
+        formT.style.display = 'block';
+        formE.style.display = 'none';
+        btnT.classList.add('active');
+        btnE.classList.remove('active');
+    };
+    
+    btnE.onclick = () => {
+        formT.style.display = 'none';
+        formE.style.display = 'block';
+        btnE.classList.add('active');
+        btnT.classList.remove('active');
+    };
+
+    // Validacion de RNC DGII
+    const btnValidarRNC = document.getElementById('btn-validar-rnc');
+    const inputRnc = document.getElementById('input-rnc');
+    const statusRnc = document.getElementById('rnc-status');
+    const inputNombre = document.getElementById('input-nombre-empresa');
+    const btnSubmitEmpresa = document.getElementById('btn-submit-empresa');
+
+    btnValidarRNC.onclick = async () => {
+        const rnc = inputRnc.value.trim();
+        statusRnc.innerHTML = 'Consultando DGII...';
+        statusRnc.style.color = 'var(--gray)';
+        
+        btnSubmitEmpresa.disabled = true;
+        btnSubmitEmpresa.style.opacity = '0.5';
+        btnSubmitEmpresa.style.cursor = 'not-allowed';
+        inputNombre.value = '';
+
+        try {
+            const res = await fetch(`/api/validar-rnc/${rnc}`);
+            const data = await res.json();
+
+            if (res.ok) {
+                statusRnc.innerHTML = `RNC Válido y Activo`;
+                statusRnc.style.color = 'var(--success)';
+                inputNombre.value = data.razon_social;
+                
+                if (data.email) document.querySelector('#formEmpresaSubmit [name="email_empresa"]').value = data.email;
+                if (data.telefono) document.querySelector('#formEmpresaSubmit [name="telefono"]').value = data.telefono;
+                if (data.direccion) document.querySelector('#formEmpresaSubmit [name="direccion"]').value = data.direccion;
+                if (data.actividad) {
+                    const selectSector = document.getElementById('input-sector');
+                    const options = Array.from(selectSector.options);
+                    const match = options.find(o => data.actividad.toUpperCase().includes(o.value.toUpperCase()));
+                    if (match) match.selected = true;
+                }
+                
+                // Habilitar boton de registro
+                btnSubmitEmpresa.disabled = false;
+                btnSubmitEmpresa.style.opacity = '1';
+                btnSubmitEmpresa.style.cursor = 'pointer';
+            } else {
+                statusRnc.innerHTML = `${data.error}`;
+                statusRnc.style.color = 'var(--danger)';
+            }
+        } catch (err) {
+            statusRnc.innerHTML = `Error de conexión. Intente más tarde.`;
+            statusRnc.style.color = 'var(--danger)';
+        }
+    };
+    
+    // Registro de trabajador
+    document.getElementById('formTrabajadorSubmit').onsubmit = async (e) => {
+        e.preventDefault();
+        const data = Object.fromEntries(new FormData(e.target));
+        
+        const btn = e.target.querySelector('button[type="submit"]');
+        const originalText = btn.innerHTML;
+        btn.innerHTML = 'Procesando...';
+        btn.disabled = true;
+        btn.style.opacity = '0.7';
+
+        const res = await fetch('/api/registro/trabajador', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        });
+        
+        const result = await res.json();
+        const mensajeDiv = document.getElementById('mensajeTrabajador');
+        
+        if (res.ok) {
+            btn.innerHTML = 'Iniciando sesión...';
+            mensajeDiv.innerHTML = `<div class="exito">¡Éxito! ${result.mensaje}. Iniciando sesión...</div>`;
+            SessionAPI.setSession({
+                id: result.id,
+                tipo: 'trabajador',
+                nombre: data.nombre,
+                perfil_completado: false
+            });
+            setTimeout(() => {
+                window.location.href = '/completar-perfil';
+            }, 1000);
+        } else {
+            mensajeDiv.innerHTML = `<div class="error">Error: ${result.error}</div>`;
+            btn.innerHTML = originalText;
+            btn.disabled = false;
+            btn.style.opacity = '1';
+        }
+    };
+    
+    // Registro de empresa
+    document.getElementById('formEmpresaSubmit').onsubmit = async (e) => {
+        e.preventDefault();
+        const data = Object.fromEntries(new FormData(e.target));
+        
+        const btn = btnSubmitEmpresa;
+        const originalText = btn.innerHTML;
+        btn.innerHTML = 'Procesando...';
+        btn.disabled = true;
+        btn.style.opacity = '0.7';
+
+        const res = await fetch('/api/registro/empresa', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        });
+        
+        const result = await res.json();
+        const mensajeDiv = document.getElementById('mensajeEmpresa');
+        
+        if (res.ok) {
+            btn.innerHTML = 'Iniciando sesión...';
+            mensajeDiv.innerHTML = `<div class="exito">¡Éxito! ${result.mensaje}. Iniciando sesión...</div>`;
+            SessionAPI.setSession({
+                id: result.id,
+                tipo: 'empresa',
+                nombre: data.nombre_empresa,
+                perfil_completado: true
+            });
+            setTimeout(() => {
+                window.location.href = '/dashboard-empresa';
+            }, 1000);
+        } else {
+            mensajeDiv.innerHTML = `<div class="error">Error: ${result.error}</div>`;
+            btn.innerHTML = originalText;
+            btn.disabled = false;
+            btn.style.opacity = '1';
+        }
+    };
+</script>

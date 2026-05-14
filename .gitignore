@@ -1,0 +1,13 @@
+node_modules/
+.env
+uploads/
+database.sqlite
+*.log
+
+# Archivos de sistema
+.DS_Store
+Thumbs.db
+
+# Configuración de editores
+.vscode/
+.idea/

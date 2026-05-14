@@ -1,0 +1,605 @@
+<div class="container" style="margin-bottom: 60px;">
+    <!-- Header Seamless del Dashboard -->
+    <div style="padding: 40px 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; border-bottom: 1px solid rgba(0,0,0,0.05); margin-bottom: 40px;">
+        <div style="display: flex; align-items: center; gap: 20px;">
+            <div id="header-avatar" style="width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--secondary)); display: flex; align-items: center; justify-content: center; color: white; font-size: 32px; font-weight: bold; overflow: hidden; box-shadow: 0 10px 20px -5px rgba(79, 70, 229, 0.4);">
+                <!-- Img tag injected via JS if foto_perfil exists -->
+            </div>
+            <div>
+                <p style="font-size: 14px; color: var(--primary); font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 5px;">Área Personal</p>
+                <h1 style="font-size: 36px; margin: 0; font-weight: 800; color: var(--dark); line-height: 1.1;" id="user-greeting">Panel de Control</h1>
+            </div>
+        </div>
+        <a href="/ofertas" class="btn-submit" style="font-size: 15px; padding: 12px 28px; display: flex; align-items: center; gap: 10px; border-radius: 12px; box-shadow: 0 10px 20px -5px rgba(79, 70, 229, 0.4);"><i class="fa-solid fa-magnifying-glass"></i> Explorar Ofertas</a>
+    </div>
+
+    <!-- Stats Row -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; margin-bottom: 40px;">
+        <div onclick="aplicarFiltro(document.querySelector('#filtros-container button:nth-child(1)'), 'todos')" class="tarjeta" style="padding: 24px; text-align: center; border-top: 4px solid var(--primary); display: flex; align-items: center; justify-content: center; flex-direction: column; cursor: pointer; transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+            <div style="font-size: 36px; font-weight: 800; color: var(--primary);"><i class="fa-solid fa-layer-group" style="font-size: 28px; margin-right: 10px;"></i><span id="stat-total">0</span></div>
+            <div style="color: var(--gray); font-size: 14px; text-transform: uppercase; font-weight: 600; letter-spacing: 1px;">Postulaciones</div>
+        </div>
+        <div onclick="aplicarFiltro(document.querySelector('#filtros-container button:nth-child(2)'), 'Aprobado')" class="tarjeta" style="padding: 24px; text-align: center; border-top: 4px solid var(--success); display: flex; align-items: center; justify-content: center; flex-direction: column; cursor: pointer; transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+            <div style="font-size: 36px; font-weight: 800; color: var(--success);"><i class="fa-solid fa-check-circle" style="font-size: 28px; margin-right: 10px;"></i><span id="stat-aprobadas">0</span></div>
+            <div style="color: var(--gray); font-size: 14px; text-transform: uppercase; font-weight: 600; letter-spacing: 1px;">Aprobadas</div>
+        </div>
+        <div onclick="aplicarFiltro(document.querySelector('#filtros-container button:nth-child(3)'), 'Pendiente')" class="tarjeta" style="padding: 24px; text-align: center; border-top: 4px solid var(--warning); display: flex; align-items: center; justify-content: center; flex-direction: column; cursor: pointer; transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+            <div style="font-size: 36px; font-weight: 800; color: var(--warning);"><i class="fa-solid fa-clock" style="font-size: 28px; margin-right: 10px;"></i><span id="stat-pendientes">0</span></div>
+            <div style="color: var(--gray); font-size: 14px; text-transform: uppercase; font-weight: 600; letter-spacing: 1px;">En Revisión</div>
+        </div>
+    </div>
+
+    <!-- AI Profile Section Premium -->
+    <div id="aiProfileSection" style="display: none; position: relative; overflow: hidden; background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%); border-radius: 24px; padding: 40px; color: white; margin-bottom: 40px; box-shadow: 0 20px 40px rgba(0,0,0,0.2), inset 0 1px 1px rgba(255,255,255,0.1);">
+        <!-- Decorative Glow -->
+        <div style="position: absolute; top: -50px; right: -50px; width: 250px; height: 250px; background: var(--primary); filter: blur(100px); opacity: 0.5; border-radius: 50%;"></div>
+        <div style="position: absolute; bottom: -50px; left: -50px; width: 250px; height: 250px; background: var(--secondary); filter: blur(100px); opacity: 0.4; border-radius: 50%;"></div>
+        
+        <div style="position: relative; z-index: 1;">
+            <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 30px;">
+                <i class="fa-solid fa-robot" style="font-size: 32px; color: var(--secondary); text-shadow: 0 0 15px rgba(14,165,233,0.5);"></i>
+                <h2 style="font-size: 32px; margin: 0; font-weight: 800; background: linear-gradient(to right, #fff, #94a3b8); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; color: transparent;">Análisis de Inteligencia Artificial</h2>
+            </div>
+            
+            <div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: stretch;">
+                <div style="flex: 1; min-width: 250px; background: rgba(255,255,255,0.03); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; padding: 30px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;">
+                    <div style="position: relative; margin-bottom: 20px;">
+                        <div style="width: 120px; height: 120px; border-radius: 50%; background: conic-gradient(var(--success) 0%, var(--primary) 100%); padding: 4px; box-shadow: 0 0 20px rgba(79, 70, 229, 0.4);">
+                            <div style="width: 100%; height: 100%; background: #0f172a; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 48px; font-weight: 800; color: white;" id="ai-score">--</div>
+                        </div>
+                    </div>
+                    <div style="font-size: 14px; text-transform: uppercase; letter-spacing: 2px; color: #94a3b8; font-weight: 600; margin-bottom: 5px;">Puntuación Global</div>
+                    <div style="font-size: 24px; font-weight: bold; color: white;">Nivel de Competitividad</div>
+                    <p style="font-size: 14px; color: #94a3b8; margin-top: 15px; line-height: 1.5;">Basado en el cruce de tus habilidades con las demandas actuales del mercado laboral.</p>
+                </div>
+
+                <div style="flex: 2; min-width: 300px; display: flex; flex-direction: column;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px;">
+                        <h3 style="font-size: 20px; margin: 0; color: white; display: flex; align-items: center; gap: 10px;">
+                            <i class="fa-solid fa-lightbulb" style="color: var(--warning);"></i> Sugerencias de Mejora Estratégica
+                        </h3>
+                        <a href="/onboarding" style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: white; padding: 8px 16px; border-radius: 8px; font-size: 14px; font-weight: 600; text-decoration: none; display: flex; align-items: center; gap: 8px; transition: all 0.3s;" onmouseover="this.style.background='rgba(255,255,255,0.2)'" onmouseout="this.style.background='rgba(255,255,255,0.1)'">
+                            <i class="fa-solid fa-rotate-right"></i> Re-evaluar
+                        </a>
+                        <a id="btn-reporte-ia" href="#" target="_blank" style="display: none; background: linear-gradient(135deg, var(--success), #059669); border: none; color: white; padding: 8px 16px; border-radius: 8px; font-size: 14px; font-weight: 600; text-decoration: none; align-items: center; gap: 8px; transition: all 0.3s; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);">
+                            <i class="fa-solid fa-file-pdf"></i> Ver Reporte IA
+                        </a>
+                    </div>
+                    <div id="ai-suggestions" style="display: flex; flex-direction: column; gap: 15px;">
+                        <div style="color: #94a3b8; font-style: italic;">Cargando sugerencias...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ofertas Recomendadas por IA -->
+    <div id="aiOffersSection" style="display: none; margin-bottom: 40px;">
+        <h2 style="font-size: 24px; color: var(--dark); margin-bottom: 20px;"> Mejores Ofertas Para Ti (Según IA)</h2>
+        <div id="listaOfertasIA" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px;">
+        </div>
+    </div>
+
+    <!-- Layout Grid: Perfil y Postulaciones -->
+    <div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 30px; margin-bottom: 40px;">
+        
+        <!-- Mi Perfil Profesional -->
+        <div style="background: var(--white); border-radius: 24px; padding: 32px; box-shadow: var(--shadow-lg); border: 1px solid rgba(0,0,0,0.05); align-self: start;">
+            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(0,0,0,0.05); padding-bottom: 20px; margin-bottom: 20px;">
+                <h2 style="font-size: 20px; color: var(--dark); margin: 0; display: flex; align-items: center; gap: 10px;">
+                    <i class="fa-regular fa-address-card" style="color: var(--primary);"></i> Mi Perfil
+                </h2>
+                <button style="background: rgba(79, 70, 229, 0.1); color: var(--primary); border: none; padding: 8px 16px; border-radius: 8px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px; transition: background 0.3s;" onmouseover="this.style.background='rgba(79, 70, 229, 0.2)'" onmouseout="this.style.background='rgba(79, 70, 229, 0.1)'" onclick="abrirModalEdicion()">
+                    <i class="fa-solid fa-pen"></i> Editar
+                </button>
+            </div>
+            
+            <!-- Detalles de Elegibilidad -->
+            <div style="margin-bottom: 25px;">
+                <div style="display: grid; grid-template-columns: 1fr; gap: 15px;">
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <div style="width: 32px; height: 32px; border-radius: 8px; background: rgba(0,0,0,0.03); display: flex; align-items: center; justify-content: center; color: var(--gray);"><i class="fa-solid fa-language"></i></div>
+                        <div>
+                            <div style="font-size: 11px; text-transform: uppercase; color: var(--gray); font-weight: 700; letter-spacing: 1px;">Idiomas</div>
+                            <div style="font-size: 14px; font-weight: 600; color: var(--dark);" id="display-idiomas">No especificado</div>
+                        </div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <div style="width: 32px; height: 32px; border-radius: 8px; background: rgba(0,0,0,0.03); display: flex; align-items: center; justify-content: center; color: var(--gray);"><i class="fa-solid fa-user-graduate"></i></div>
+                        <div>
+                            <div style="font-size: 11px; text-transform: uppercase; color: var(--gray); font-weight: 700; letter-spacing: 1px;">Nivel Educativo</div>
+                            <div style="font-size: 14px; font-weight: 600; color: var(--dark);" id="display-educacion">No especificado</div>
+                        </div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <div style="width: 32px; height: 32px; border-radius: 8px; background: rgba(0,0,0,0.03); display: flex; align-items: center; justify-content: center; color: var(--gray);"><i class="fa-solid fa-briefcase"></i></div>
+                        <div>
+                            <div style="font-size: 11px; text-transform: uppercase; color: var(--gray); font-weight: 700; letter-spacing: 1px;">Profesión</div>
+                            <div style="font-size: 14px; font-weight: 600; color: var(--dark);" id="display-profesion">No especificado</div>
+                        </div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <div style="width: 32px; height: 32px; border-radius: 8px; background: rgba(0,0,0,0.03); display: flex; align-items: center; justify-content: center; color: var(--gray);"><i class="fa-solid fa-clock-rotate-left"></i></div>
+                        <div>
+                            <div style="font-size: 11px; text-transform: uppercase; color: var(--gray); font-weight: 700; letter-spacing: 1px;">Años de Experiencia</div>
+                            <div style="font-size: 14px; font-weight: 600; color: var(--dark);" id="display-experiencia">0 años</div>
+                        </div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <div style="width: 32px; height: 32px; border-radius: 8px; background: rgba(0,0,0,0.03); display: flex; align-items: center; justify-content: center; color: var(--gray);"><i class="fa-solid fa-link"></i></div>
+                        <div>
+                            <div style="font-size: 11px; text-transform: uppercase; color: var(--gray); font-weight: 700; letter-spacing: 1px;">Portafolio</div>
+                            <div style="font-size: 14px; font-weight: 600; color: var(--dark);" id="display-portafolio">No especificado</div>
+                        </div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <div style="width: 32px; height: 32px; border-radius: 8px; background: rgba(0,0,0,0.03); display: flex; align-items: center; justify-content: center; color: var(--gray);"><i class="fa-solid fa-file-pdf"></i></div>
+                        <div>
+                            <div style="font-size: 11px; text-transform: uppercase; color: var(--gray); font-weight: 700; letter-spacing: 1px;">Currículum</div>
+                            <div style="font-size: 14px; font-weight: 600; color: var(--dark);" id="display-cv">No subido</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button onclick="verOfertasRecomendadas()" style="width: 100%; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; border: none; padding: 14px; border-radius: 12px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 20px; transition: transform 0.3s, box-shadow 0.3s; box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.3);" onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> Oferta recomendada por la IA
+            </button>
+
+            <hr style="border: 0; border-top: 1px dashed rgba(0,0,0,0.1); margin: 20px 0;">
+
+            <div style="margin-bottom: 25px;">
+                <h3 style="font-size: 13px; color: var(--gray); text-transform: uppercase; letter-spacing: 1px; margin: 0 0 10px;">Habilidades <span style="font-size: 10px; background: rgba(16, 185, 129, 0.1); color: var(--success); padding: 2px 6px; border-radius: 10px; margin-left: 5px;">IA</span></h3>
+                <div id="habilidades-container" style="display: flex; flex-wrap: wrap; gap: 8px;">
+                    <span style="color: var(--gray); font-style: italic; font-size: 13px;">Cargando...</span>
+                </div>
+            </div>
+            
+            <div>
+                <h3 style="font-size: 13px; color: var(--gray); text-transform: uppercase; letter-spacing: 1px; margin: 0 0 10px;">Certificados y Licencias</h3>
+                <div id="certificados-container" style="display: flex; flex-direction: column; gap: 10px;">
+                    <span style="color: var(--gray); font-style: italic; font-size: 13px;">Cargando...</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content: Postulaciones -->
+        <div style="background: var(--white); border-radius: 24px; padding: 32px; box-shadow: var(--shadow-lg); border: 1px solid rgba(0,0,0,0.05);">
+            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(0,0,0,0.05); padding-bottom: 20px; margin-bottom: 20px; flex-wrap: wrap; gap: 15px;">
+                <h2 style="font-size: 24px; color: var(--dark);">Mis Postulaciones Recientes</h2>
+                <div class="filtros" id="filtros-container" style="display: flex; gap: 10px;">
+                    <button onclick="aplicarFiltro(this, 'todos')" class="active-filter" style="border-radius: 8px;">Todas</button>
+                    <button onclick="aplicarFiltro(this, 'Aprobado')" style="border-radius: 8px;">Aprobadas</button>
+                    <button onclick="aplicarFiltro(this, 'Pendiente')" style="border-radius: 8px;">Pendientes</button>
+                </div>
+            </div>
+            
+            <div id="listaPostulaciones" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px;">
+                <p style="color: var(--gray); font-style: italic;">Cargando tu historial...</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Editar Perfil -->
+<div id="modalEditarPerfil" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); backdrop-filter: blur(10px); z-index: 1000; align-items: center; justify-content: center; padding: 20px;">
+    <div style="background: white; border-radius: 24px; padding: 40px; width: 100%; max-width: 650px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.3); max-height: 90vh; overflow-y: auto;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; border-bottom: 1px solid #eaeaea; padding-bottom: 15px;">
+            <h2 style="font-size: 24px; color: var(--dark); margin: 0;">Mejora tu Perfil Profesional</h2>
+            <button onclick="cerrarModalEdicion()" style="background: none; border: none; font-size: 24px; color: var(--gray); cursor: pointer;"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        
+        <!-- multipart/form-data for files -->
+        <form id="formEditarPerfil" onsubmit="guardarPerfil(event)" enctype="multipart/form-data">
+            
+            <!-- Foto de Perfil -->
+            <div class="campo" style="margin-bottom: 25px; display: flex; align-items: center; gap: 20px; background: #f8fafc; padding: 20px; border-radius: 16px; border: 1px solid #eaeaea;">
+                <div id="preview-avatar" style="width: 80px; height: 80px; border-radius: 50%; background: var(--light); border: 2px dashed #cbd5e1; display: flex; align-items: center; justify-content: center; color: var(--gray); overflow: hidden;">
+                    <i class="fa-solid fa-camera"></i>
+                </div>
+                <div style="flex: 1;">
+                    <label style="font-weight: 700; color: var(--dark); display: block; margin-bottom: 5px;">Foto de Perfil</label>
+                    <p style="font-size: 13px; color: var(--gray); margin: 0 0 10px;">Las empresas confían más en perfiles con foto.</p>
+                    <input type="file" id="foto_perfil" name="foto_perfil" accept="image/*" style="font-size: 13px;" onchange="previewImage(this, 'preview-avatar')">
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 25px;">
+                <div class="campo">
+                    <label style="font-weight: 600; font-size: 14px; color: var(--dark); display: block; margin-bottom: 8px;">Nivel Educativo</label>
+                    <input type="text" id="input-educacion" name="nivel_educativo" style="width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #cbd5e1; font-family: inherit; font-size: 14px;" placeholder="Ej: Licenciatura, Técnico...">
+                </div>
+                <div class="campo">
+                    <label style="font-weight: 600; font-size: 14px; color: var(--dark); display: block; margin-bottom: 8px;">Idiomas</label>
+                    <input type="text" id="input-idiomas" name="idiomas" style="width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #cbd5e1; font-family: inherit; font-size: 14px;" placeholder="Ej: Español, Inglés (Intermedio)">
+                </div>
+            </div>
+
+            <div class="campo" style="margin-bottom: 25px;">
+                <label style="font-weight: 600; font-size: 14px; color: var(--dark); display: block; margin-bottom: 8px;">Portafolio o Sitio Web (Opcional)</label>
+                <input type="url" id="input-portafolio" name="portafolio_url" style="width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #cbd5e1; font-family: inherit; font-size: 14px;" placeholder="https://mi-portafolio.com">
+            </div>
+
+            <div class="campo" style="margin-bottom: 25px;">
+                <label style="font-weight: 600; font-size: 14px; color: var(--dark); display: block; margin-bottom: 8px;">Habilidades Clave (separadas por coma)</label>
+                <textarea id="input-habilidades" name="habilidades" rows="2" style="width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #cbd5e1; font-family: inherit; font-size: 14px;" placeholder="Ej: React, Finanzas, Liderazgo..."></textarea>
+            </div>
+            
+            <hr style="border: 0; border-top: 1px solid #eaeaea; margin: 25px 0;">
+
+            <div class="campo" style="margin-bottom: 20px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                    <label style="font-weight: 700; font-size: 15px; color: var(--dark); margin: 0;">Certificados y Licencias</label>
+                    <button type="button" onclick="agregarCampoCertificado()" style="background: rgba(79, 70, 229, 0.1); color: var(--primary); border: none; padding: 6px 12px; border-radius: 8px; font-weight: 600; font-size: 12px; cursor: pointer;"><i class="fa-solid fa-plus"></i> Añadir</button>
+                </div>
+                
+                <div id="certificados-builder" style="display: flex; flex-direction: column; gap: 15px;">
+                    <!-- Cert rows injected by JS -->
+                </div>
+            </div>
+            
+            <div id="mensaje-edicion" style="margin-bottom: 20px;"></div>
+            
+            <div style="display: flex; gap: 15px; justify-content: flex-end; border-top: 1px solid #eaeaea; padding-top: 20px;">
+                <button type="button" onclick="cerrarModalEdicion()" style="padding: 12px 24px; border-radius: 12px; border: 1px solid #cbd5e1; background: white; color: var(--dark); font-weight: 600; cursor: pointer;">Cancelar</button>
+                <button type="submit" id="btnGuardarPerfil" class="btn-submit" style="width: auto; padding: 12px 30px; margin: 0; border-radius: 12px;"><i class="fa-solid fa-cloud-arrow-up"></i> Guardar Todo</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const user = SessionAPI.getSession();
+        if (!user || user.tipo !== 'trabajador') {
+            window.location.href = '/login';
+            return;
+        }
+        cargarPostulaciones();
+        cargarPerfilIA(user.id);
+        cargarDatosPerfil(user.id);
+    });
+
+    let perfilDataActual = {};
+    let certificadosActuales = [];
+
+    async function cargarDatosPerfil(userId) {
+        try {
+            const res = await fetch(`/api/trabajadores/${userId}`);
+            if (res.ok) {
+                const data = await res.json();
+                perfilDataActual = data;
+                certificadosActuales = data.certificados || [];
+                
+                // Greeting and Avatar
+                document.getElementById('user-greeting').innerText = `Hola, ${data.nombre.split(' ')[0]}`;
+                
+                if (data.foto_perfil) {
+                    document.getElementById('header-avatar').innerHTML = `<img src="${data.foto_perfil}" style="width: 100%; height: 100%; object-fit: cover;">`;
+                } else {
+                    document.getElementById('header-avatar').innerHTML = data.nombre.charAt(0).toUpperCase();
+                }
+
+                // Elegibilidad Details
+                document.getElementById('display-idiomas').innerText = data.idiomas || 'No especificado';
+                document.getElementById('display-educacion').innerText = data.nivel_educativo || 'No especificado';
+                document.getElementById('display-profesion').innerText = data.profesion || 'No especificado';
+                document.getElementById('display-experiencia').innerText = `${data.experiencia || 0} años`;
+                
+                if (data.portafolio_url) {
+                    document.getElementById('display-portafolio').innerHTML = `<a href="${data.portafolio_url}" target="_blank" style="color: var(--primary); text-decoration: none;">Ver enlace <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 10px;"></i></a>`;
+                } else {
+                    document.getElementById('display-portafolio').innerText = 'No especificado';
+                }
+
+                if (data.curriculum_pdf) {
+                    document.getElementById('display-cv').innerHTML = `<a href="${data.curriculum_pdf}" target="_blank" style="color: var(--primary); text-decoration: none;">Ver CV PDF <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 10px;"></i></a>`;
+                } else {
+                    document.getElementById('display-cv').innerText = 'No subido';
+                }
+
+                // Render Habilidades
+                const habContainer = document.getElementById('habilidades-container');
+                if (data.habilidades) {
+                    const habilidades = data.habilidades.split(',').map(h => h.trim()).filter(h => h);
+                    if (habilidades.length > 0) {
+                        habContainer.innerHTML = habilidades.map(h => `<span style="background: rgba(0,0,0,0.03); border: 1px solid rgba(0,0,0,0.05); color: var(--dark); padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 600;">${h}</span>`).join('');
+                    } else {
+                        habContainer.innerHTML = '<span style="color: var(--gray); font-style: italic; font-size: 13px;">Sin habilidades registradas.</span>';
+                    }
+                } else {
+                    habContainer.innerHTML = '<span style="color: var(--gray); font-style: italic; font-size: 13px;">Sin habilidades registradas.</span>';
+                }
+
+                // Render Certificados
+                const certContainer = document.getElementById('certificados-container');
+                if (certificadosActuales.length > 0) {
+                    certContainer.innerHTML = certificadosActuales.map(c => `
+                        <div style="display: flex; gap: 15px; align-items: center; padding: 12px; background: white; border-radius: 12px; border: 1px solid rgba(0,0,0,0.05); box-shadow: 0 2px 4px rgba(0,0,0,0.01);">
+                            <div style="width: 36px; height: 36px; background: rgba(16, 185, 129, 0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--success); font-size: 16px;"><i class="fa-solid fa-award"></i></div>
+                            <div style="flex: 1;">
+                                <div style="font-weight: 700; color: var(--dark); font-size: 13px;">${c.nombre || c}</div>
+                            </div>
+                            ${c.archivo ? `<a href="${c.archivo}" target="_blank" style="color: var(--primary); font-size: 12px; font-weight: 600; text-decoration: none; display: flex; align-items: center; gap: 4px; background: rgba(79,70,229,0.05); padding: 4px 8px; border-radius: 6px;"><i class="fa-regular fa-image"></i> Ver </a>` : ''}
+                        </div>
+                    `).join('');
+                } else {
+                    certContainer.innerHTML = '<span style="color: var(--gray); font-style: italic; font-size: 13px;">Sin certificados. ¡Añade uno para destacar!</span>';
+                }
+            }
+        } catch (error) {
+            console.error("Error cargando datos del perfil:", error);
+        }
+    }
+
+    function previewImage(input, previewId) {
+        if (input.files && input.files[0]) {
+            var reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById(previewId).innerHTML = `<img src="${e.target.result}" style="width: 100%; height: 100%; object-fit: cover;">`;
+            }
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+
+    function agregarCampoCertificado(nombre = '', tieneArchivo = false) {
+        const builder = document.getElementById('certificados-builder');
+        const index = builder.children.length;
+        const div = document.createElement('div');
+        div.style = "background: #f8fafc; border: 1px solid #eaeaea; padding: 15px; border-radius: 12px; position: relative;";
+        
+        div.innerHTML = `
+            <button type="button" onclick="this.parentElement.remove()" style="position: absolute; top: 10px; right: 10px; background: none; border: none; color: var(--danger); cursor: pointer;"><i class="fa-solid fa-trash"></i></button>
+            <div style="margin-bottom: 10px; padding-right: 20px;">
+                <input type="text" name="cert_names[]" value="${nombre}" placeholder="Nombre del certificado o curso" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 14px;" required>
+            </div>
+            ${tieneArchivo ? '<div style="font-size: 12px; color: var(--success); font-weight: 600;"><i class="fa-solid fa-check"></i> Archivo ya subido</div>' : ''}
+            <div style="display: flex; flex-direction: column; gap: 5px;">
+                <label style="font-size: 12px; color: var(--gray); font-weight: 600;">${tieneArchivo ? 'Actualizar foto (opcional)' : 'Subir foto del certificado (opcional)'}</label>
+                <input type="file" name="certificados_imgs" accept="image/*,application/pdf" style="font-size: 12px;">
+                <!-- hidden input to track if this was a pre-existing cert to keep mapping logic simple -->
+                <input type="hidden" name="cert_was_existing[]" value="${tieneArchivo}">
+            </div>
+        `;
+        builder.appendChild(div);
+    }
+
+    function abrirModalEdicion() {
+        document.getElementById('input-habilidades').value = perfilDataActual.habilidades || '';
+        document.getElementById('input-idiomas').value = perfilDataActual.idiomas || '';
+        document.getElementById('input-educacion').value = perfilDataActual.nivel_educativo || '';
+        document.getElementById('input-portafolio').value = perfilDataActual.portafolio_url || '';
+        
+        if (perfilDataActual.foto_perfil) {
+            document.getElementById('preview-avatar').innerHTML = `<img src="${perfilDataActual.foto_perfil}" style="width: 100%; height: 100%; object-fit: cover;">`;
+        } else {
+            document.getElementById('preview-avatar').innerHTML = '<i class="fa-solid fa-camera"></i>';
+        }
+
+        // Build certificates
+        const builder = document.getElementById('certificados-builder');
+        builder.innerHTML = '';
+        if (certificadosActuales.length > 0) {
+            certificadosActuales.forEach(c => {
+                // Backward compatibility for strings vs objects
+                if (typeof c === 'string') {
+                    agregarCampoCertificado(c, false);
+                } else {
+                    agregarCampoCertificado(c.nombre, !!c.archivo);
+                }
+            });
+        }
+
+        document.getElementById('mensaje-edicion').innerHTML = '';
+        document.getElementById('modalEditarPerfil').style.display = 'flex';
+    }
+
+    function cerrarModalEdicion() {
+        document.getElementById('modalEditarPerfil').style.display = 'none';
+        document.getElementById('formEditarPerfil').reset();
+    }
+
+    async function guardarPerfil(e) {
+        e.preventDefault();
+        const user = SessionAPI.getSession();
+        const btn = document.getElementById('btnGuardarPerfil');
+        const mensajeDiv = document.getElementById('mensaje-edicion');
+        
+        btn.innerHTML = 'Subiendo... <i class="fa-solid fa-spinner fa-spin"></i>';
+        btn.disabled = true;
+        mensajeDiv.innerHTML = '';
+
+        const formElement = document.getElementById('formEditarPerfil');
+        const formData = new FormData(formElement);
+
+        // Map certificates names and track which ones have new files
+        const certNames = formData.getAll('cert_names[]');
+        const certFiles = document.querySelectorAll('input[name="certificados_imgs"]');
+        const wasExistingList = formData.getAll('cert_was_existing[]');
+
+        let newCertificadosObj = [];
+        let fileIndex = 0;
+
+        certNames.forEach((nombre, i) => {
+            let certObj = { nombre: nombre, archivo: null };
+            
+            // Si el input de archivo asociado a este certificado tiene un archivo nuevo
+            if (certFiles[i].files.length > 0) {
+                certObj.archivo = 'NEW_FILE'; // Se reemplazará en el backend
+            } else if (wasExistingList[i] === 'true' && certificadosActuales[i] && certificadosActuales[i].archivo) {
+                // Conservar archivo anterior si existe y no se subio uno nuevo
+                certObj.archivo = certificadosActuales[i].archivo;
+            }
+            newCertificadosObj.push(certObj);
+        });
+
+        // The formData automatically has 'foto_perfil' and the raw 'certificados_imgs' array of files.
+        // We append the JSON representation of the cert objects.
+        formData.append('certificados', JSON.stringify(newCertificadosObj));
+
+        // Cleanup arrays from FormData to avoid express confusion
+        formData.delete('cert_names[]');
+        formData.delete('cert_was_existing[]');
+
+        try {
+            const res = await fetch(`/api/trabajadores/${user.id}`, {
+                method: 'PUT',
+                body: formData // No Content-Type header so browser sets multipart boundary automatically
+            });
+
+            if (res.ok) {
+                mensajeDiv.innerHTML = '<div style="background: rgba(16, 185, 129, 0.1); color: var(--success); padding: 12px; border-radius: 12px; font-weight: 600; display: flex; align-items: center; gap: 8px;"><i class="fa-solid fa-circle-check"></i> Perfil guardado exitosamente.</div>';
+                await cargarDatosPerfil(user.id);
+                setTimeout(() => {
+                    cerrarModalEdicion();
+                    btn.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i> Guardar Todo';
+                    btn.disabled = false;
+                }, 1500);
+            } else {
+                const errData = await res.json().catch(() => ({}));
+                mensajeDiv.innerHTML = `<div style="color: var(--danger); font-weight: 600;"><i class="fa-solid fa-triangle-exclamation"></i> Error al actualizar: ${errData.error || 'Desconocido'}</div>`;
+                btn.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i> Guardar Todo';
+                btn.disabled = false;
+            }
+        } catch (error) {
+            mensajeDiv.innerHTML = `<div style="color: var(--danger); font-weight: 600;"><i class="fa-solid fa-triangle-exclamation"></i> Error de conexión: ${error.message}</div>`;
+            btn.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i> Guardar Todo';
+            btn.disabled = false;
+        }
+    }
+
+    function aplicarFiltro(boton, filtro) {
+        document.querySelectorAll('#filtros-container button').forEach(b => b.classList.remove('active-filter'));
+        boton.classList.add('active-filter');
+        cargarPostulaciones(filtro);
+    }
+
+    function verOfertasRecomendadas() {
+        const target = document.getElementById('aiOffersSection');
+        if (target.style.display === 'none') {
+            // Si no hay ofertas cargadas, forzamos la carga
+            const user = SessionAPI.getSession();
+            cargarPerfilIA(user.id).then(() => {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                target.style.animation = 'pulse-glow 2s infinite';
+                setTimeout(() => target.style.animation = '', 4000);
+            });
+        } else {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            // Efecto visual de resaltado
+            target.style.transition = 'all 0.5s';
+            target.style.boxShadow = '0 0 30px rgba(79, 70, 229, 0.4)';
+            setTimeout(() => target.style.boxShadow = 'none', 3000);
+        }
+    }
+
+    async function cargarPerfilIA(userId) {
+        try {
+            const res = await fetch(`/api/trabajadores/${userId}/ai-profile`);
+            if (res.ok) {
+                const data = await res.json();
+                
+                if (data.cv_score !== null && data.cv_score !== undefined) {
+                    document.getElementById('aiProfileSection').style.display = 'block';
+                    document.getElementById('ai-score').innerText = data.cv_score;
+                    
+                    // Mostrar botón de reporte si existe
+                    const btnReporte = document.getElementById('btn-reporte-ia');
+                    if (data.cv_report_url) {
+                        btnReporte.href = data.cv_report_url;
+                        btnReporte.style.display = 'flex';
+                    }
+                    
+                    const suggestionsContainer = document.getElementById('ai-suggestions');
+                    if (data.cv_evaluation && data.cv_evaluation.suggestions) {
+                        suggestionsContainer.innerHTML = data.cv_evaluation.suggestions.map(s => `
+                            <div style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.05); padding: 16px 20px; border-radius: 12px; display: flex; gap: 15px; align-items: start; transition: transform 0.2s; cursor: default;" onmouseover="this.style.transform='translateX(5px)'; this.style.background='rgba(255,255,255,0.08)';" onmouseout="this.style.transform='translateX(0)'; this.style.background='rgba(255,255,255,0.05)';">
+                                <div style="color: var(--secondary); margin-top: 2px;"><i class="fa-solid fa-angles-right"></i></div>
+                                <div style="font-size: 15px; line-height: 1.6; color: #e2e8f0;">${s}</div>
+                            </div>
+                        `).join('');
+                    } else {
+                        suggestionsContainer.innerHTML = '<div style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.2); padding: 20px; border-radius: 12px; color: #a7f3d0; text-align: center;"><i class="fa-solid fa-star" style="font-size: 24px; margin-bottom: 10px;"></i><br>¡Tu perfil es excelente! Sigue así.</div>';
+                    }
+                }
+
+                // Mostrar ofertas recomendadas
+                if (data.ofertasRecomendadas && data.ofertasRecomendadas.length > 0) {
+                    document.getElementById('aiOffersSection').style.display = 'block';
+                    const ofertasContainer = document.getElementById('listaOfertasIA');
+                    ofertasContainer.innerHTML = data.ofertasRecomendadas.map(o => `
+                        <div style="background: white; border-radius: 16px; padding: 20px; border: 1px solid #eaeaea; box-shadow: 0 4px 6px rgba(0,0,0,0.02);">
+                            <h3 style="font-size: 18px; margin-bottom: 8px;">${o.titulo}</h3>
+                            <p style="color: #666; font-size: 14px; margin-bottom: 15px;"> ${o.Empresa ? o.Empresa.nombre_empresa : 'Empresa Privada'}</p>
+                            <a href="/ofertas/${o.id}" class="btn-submit" style="display: block; text-align: center; padding: 10px; font-size: 14px;">Ver Oferta</a>
+                        </div>
+                    `).join('');
+                }
+            }
+        } catch (error) {
+            console.error("Error cargando perfil IA:", error);
+        }
+    }
+
+    async function cargarPostulaciones(filtro = 'todos') {
+        const user = SessionAPI.getSession();
+        const trabajadorId = user.id;
+        const contenedor = document.getElementById('listaPostulaciones');
+        contenedor.innerHTML = '<p style="grid-column: 1/-1; text-align: center;">Cargando tus postulaciones...</p>';
+        
+        try {
+            const res = await fetch(`/api/postulaciones/trabajador/${trabajadorId}`);
+            let postulaciones = await res.json();
+            
+            // Actualizar estadísticas usando case-insensitive check
+            document.getElementById('stat-total').innerText = postulaciones.length;
+            document.getElementById('stat-aprobadas').innerText = postulaciones.filter(p => p.estado && p.estado.toLowerCase() === 'aprobado').length;
+            document.getElementById('stat-pendientes').innerText = postulaciones.filter(p => p.estado && (p.estado.toLowerCase() === 'pendiente' || p.estado.toLowerCase() === 'revisado')).length;
+            
+            if (filtro !== 'todos') {
+                postulaciones = postulaciones.filter(p => p.estado && p.estado.toLowerCase() === filtro.toLowerCase());
+            }
+            
+            if (postulaciones.length === 0) {
+                contenedor.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: var(--gray); padding: 40px; background: white; border: 1px dashed #cbd5e1; border-radius: 16px;">Aún no tienes postulaciones en esta categoría.</p>';
+                return;
+            }
+            
+            let html = '';
+            postulaciones.forEach(p => {
+                const oferta = p.Ofertum || p.Oferta; // Soporte para ambos nombres por si acaso
+                const fecha = new Date(p.fecha_postulacion + 'T00:00:00').toLocaleDateString('es-DO', { year: 'numeric', month: 'long', day: 'numeric' });
+                html += `
+                    <div class="tarjeta" style="padding: 0; display: flex; flex-direction: column; height: 100%;">
+                        <div style="padding: 24px; flex-grow: 1;">
+                            <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 20px; gap: 10px;">
+                                <div style="display: flex; gap: 15px; align-items: center;">
+                                    <div style="width: 48px; height: 48px; border-radius: 12px; background: rgba(79, 70, 229, 0.1); display: flex; align-items: center; justify-content: center; color: var(--primary); font-size: 20px; flex-shrink: 0;">
+                                        <i class="fa-solid fa-briefcase"></i>
+                                    </div>
+                                    <div>
+                                        <h3 style="font-size: 18px; color: var(--dark); margin: 0; line-height: 1.2;">${oferta?.titulo || 'Oferta Eliminada'}</h3>
+                                        <p style="color: var(--gray); margin: 5px 0 0; font-size: 14px;"><i class="fa-regular fa-building" style="margin-right: 5px;"></i>${oferta?.Empresa?.nombre_empresa || 'Empresa Privada'}</p>
+                                    </div>
+                                </div>
+                                <span class="estado-${p.estado.toLowerCase()}" style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px; flex-shrink: 0;">${p.estado}</span>
+                            </div>
+                            
+                            <div style="border-top: 1px solid rgba(0,0,0,0.05); padding-top: 15px; margin-top: 10px;">
+                                <div style="font-size: 13px; color: var(--gray); display: flex; align-items: center; gap: 6px;">
+                                    <i class="fa-regular fa-calendar-check" style="color: var(--secondary);"></i> Postulado el: <strong>${fecha}</strong>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="/ofertas/${oferta?.id}" style="display: block; background: rgba(79, 70, 229, 0.05); text-align: center; padding: 15px; color: var(--primary); font-weight: 700; text-decoration: none; transition: all 0.3s;" onmouseover="this.style.background='var(--primary)'; this.style.color='white';" onmouseout="this.style.background='rgba(79, 70, 229, 0.05)'; this.style.color='var(--primary)';">
+                            Ver Detalles <i class="fa-solid fa-arrow-right" style="margin-left: 5px;"></i>
+                        </a>
+                    </div>
+                `;
+            });
+            contenedor.innerHTML = html;
+        } catch (error) {
+            contenedor.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: var(--danger);">Error cargando postulaciones.</p>';
+        }
+    }
+</script>

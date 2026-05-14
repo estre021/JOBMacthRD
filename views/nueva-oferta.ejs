@@ -1,0 +1,85 @@
+<div class="container">
+    <div style="margin-top: 20px;">
+        <a href="/dashboard-empresa" style="color: var(--primary); text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 5px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            Volver al panel
+        </a>
+    </div>
+    <div class="formulario" style="margin-top: 20px;">
+        <h2>Crear Nueva Oferta</h2>
+        <form id="nuevaOfertaForm">
+            <!-- Asumiendo un ID de empresa fijo para el demo -->
+            <input type="hidden" name="empresa_id" value="1">
+            
+            <div class="campo"><label>Título de la oferta *</label><input type="text" name="titulo" required></div>
+            <div class="campo"><label>Descripción *</label><textarea name="descripcion" required rows="4"></textarea></div>
+            <div class="campo">
+                <label>Requisitos (separados por comas) *</label>
+                <input type="text" name="requisitos" required placeholder="Ej: React, SQL, Inglés B2...">
+                <p style="font-size: 12px; color: var(--primary); margin-top: 5px; font-weight: 600;"><i class="fa-solid fa-robot"></i> Estos requisitos alimentarán el Quiz de la IA para los postulantes.</p>
+            </div>
+            <div class="campo"><label>Salario ofrecido</label><input type="text" name="salario" placeholder="Ej: RD$ 30,000"></div>
+            <div class="campo">
+                <label>Modalidad</label>
+                <select name="modalidad">
+                    <option>Presencial</option>
+                    <option>Remoto</option>
+                    <option>Híbrido</option>
+                </select>
+            </div>
+            
+            <button type="submit" class="btn-submit">Publicar Oferta</button>
+        </form>
+        <div id="mensajeOferta"></div>
+    </div>
+</div>
+
+<script>
+    // Asignar el ID de la empresa dinámicamente según la sesión
+    document.addEventListener('DOMContentLoaded', () => {
+        const user = SessionAPI.getSession();
+        if (user && user.tipo === 'empresa') {
+            document.querySelector('input[name="empresa_id"]').value = user.id;
+        } else {
+            window.location.href = '/login';
+        }
+    });
+
+    document.getElementById('nuevaOfertaForm').onsubmit = async (e) => {
+        e.preventDefault();
+        const data = Object.fromEntries(new FormData(e.target));
+        
+        const btn = e.target.querySelector('button[type="submit"]');
+        btn.innerHTML = 'Publicando...';
+        btn.disabled = true;
+
+        try {
+            const res = await fetch('/api/ofertas', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+            
+            const result = await res.json();
+            const mensajeDiv = document.getElementById('mensajeOferta');
+            
+            if (res.ok) {
+                mensajeDiv.innerHTML = `
+                    <div class="exito" style="text-align: center;">
+                        <p style="margin-bottom: 10px;"> Oferta publicada exitosamente.</p>
+                        <a href="/dashboard-empresa" class="btn-submit" style="display: inline-block; width: auto; padding: 10px 20px; text-decoration: none;">Ir al Panel</a>
+                    </div>`;
+                e.target.reset();
+                e.target.style.display = 'none'; // Ocultar formulario tras éxito
+            } else {
+                mensajeDiv.innerHTML = `<div class="error"> ${result.error || 'Error al publicar oferta'}</div>`;
+                btn.innerHTML = 'Publicar Oferta';
+                btn.disabled = false;
+            }
+        } catch (error) {
+            document.getElementById('mensajeOferta').innerHTML = `<div class="error"> Error al conectar con el servidor</div>`;
+            btn.innerHTML = 'Publicar Oferta';
+            btn.disabled = false;
+        }
+    };
+</script>

@@ -1,0 +1,528 @@
+<style>
+    /* SPA Dashboard Layout */
+    .dashboard-layout {
+        display: grid;
+        grid-template-columns: 280px 1fr;
+        min-height: calc(100vh - 80px); /* Assuming navbar is ~80px */
+        background: #f8fafc;
+    }
+
+    /* Sidebar Styles */
+    .dashboard-sidebar {
+        background: white;
+        border-right: 1px solid #eaeaea;
+        padding: 30px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        position: sticky;
+        top: 80px;
+        height: calc(100vh - 80px);
+        overflow-y: auto;
+    }
+
+    .sidebar-btn {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 20px;
+        border-radius: 12px;
+        background: transparent;
+        border: none;
+        color: var(--gray);
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+        text-align: left;
+        font-family: inherit;
+    }
+
+    .sidebar-btn:hover {
+        background: rgba(79, 70, 229, 0.05);
+        color: var(--primary);
+    }
+
+    .sidebar-btn.active {
+        background: var(--primary);
+        color: white;
+        box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3);
+    }
+
+    /* Content Area */
+    .dashboard-content {
+        padding: 40px;
+        position: relative;
+    }
+
+    .dashboard-section {
+        display: none;
+        animation: fadeInSlideUp 0.4s ease-out forwards;
+    }
+
+    .dashboard-section.active {
+        display: block;
+    }
+
+    @keyframes fadeInSlideUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes modalEnter {
+        from { opacity: 0; transform: scale(0.95); }
+        to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes slideInRight {
+        from { opacity: 0; transform: translateX(30px); }
+        to { opacity: 1; transform: translateX(0); }
+    }
+
+    /* Enhanced Modal Backdrop */
+    #modalCandidatos {
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        background: rgba(15, 23, 42, 0.6);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+        .dashboard-layout {
+            grid-template-columns: 1fr;
+        }
+        .dashboard-sidebar {
+            position: relative;
+            top: 0;
+            height: auto;
+            border-right: none;
+            border-bottom: 1px solid #eaeaea;
+            flex-direction: row;
+            overflow-x: auto;
+        }
+        .dashboard-content {
+            padding: 20px;
+        }
+        #modalCandidatos > div {
+            flex-direction: column !important;
+            height: 95vh !important;
+        }
+        #lista-candidatos-sidebar {
+            width: 100% !important;
+            height: 30vh !important;
+            border-right: none !important;
+            border-bottom: 1px solid #eaeaea;
+        }
+    }
+</style>
+
+<!-- Full Dashboard Container -->
+<div class="dashboard-layout">
+    
+    <!-- Sidebar Menu -->
+    <div class="dashboard-sidebar">
+        <div style="margin-bottom: 30px; padding: 0 10px;">
+            <p style="font-size: 12px; color: var(--gray); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin: 0 0 5px;">Panel de Empresa</p>
+            <h2 style="font-size: 20px; color: var(--dark); margin: 0; line-height: 1.2; word-break: break-word;" id="empresa-sidebar-name">Cargando...</h2>
+        </div>
+
+        <button class="sidebar-btn active" id="btn-sec-resumen" onclick="mostrarSeccion('resumen')">
+            <i class="fa-solid fa-chart-pie" style="width: 20px; text-align: center;"></i> Resumen General
+        </button>
+        <button class="sidebar-btn" id="btn-sec-ofertas" onclick="mostrarSeccion('ofertas')">
+            <i class="fa-solid fa-briefcase" style="width: 20px; text-align: center;"></i> Mis Ofertas Activas
+        </button>
+        <a href="nueva-oferta" style="text-decoration: none; margin-top: 20px;">
+            <button class="btn-submit" style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 12px; font-size: 14px;">
+                <i class="fa-solid fa-plus"></i> Publicar oferta
+            </button>
+        </a>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="dashboard-content">
+        
+        <!-- SECCION: RESUMEN -->
+        <div id="seccion-resumen" class="dashboard-section active">
+            <div style="padding: 40px; background: linear-gradient(135deg, var(--white) 0%, #f1f5f9 100%); border-radius: 24px; box-shadow: 0 10px 30px -10px rgba(0,0,0,0.05); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; border: 1px solid rgba(255,255,255,0.8); margin-bottom: 40px; position: relative; overflow: hidden;">
+                <div style="position: absolute; top: -50%; right: -10%; width: 300px; height: 300px; background: radial-gradient(circle, rgba(79, 70, 229, 0.1) 0%, rgba(255,255,255,0) 70%); border-radius: 50%; pointer-events: none;"></div>
+                <div style="position: relative; z-index: 1;">
+                    <h1 style="font-size: 36px; margin: 0 0 10px; font-weight: 800; color: var(--dark); line-height: 1.1;">¡Hola, <span style="background: linear-gradient(135deg, var(--primary), var(--secondary)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; display: inline-block;" id="empresa-greeting-name">Bienvenido</span>! 👋</h1>
+                    <p style="color: var(--gray); font-size: 16px; margin: 0;">Aquí está el resumen de tu actividad de reclutamiento.</p>
+                </div>
+            </div>
+
+            <!-- Stats Row -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;">
+                <div onclick="mostrarSeccion('ofertas')" style="background: white; border-radius: 24px; padding: 30px; display: flex; align-items: center; gap: 20px; border: 1px solid #eaeaea; box-shadow: 0 10px 20px -5px rgba(0,0,0,0.02); transition: all 0.3s; cursor: pointer;" onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 20px 25px -5px rgba(0,0,0,0.05)'; this.style.borderColor='rgba(79, 70, 229, 0.2)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 10px 20px -5px rgba(0,0,0,0.02)'; this.style.borderColor='#eaeaea'">
+                    <div style="width: 70px; height: 70px; border-radius: 20px; background: linear-gradient(135deg, rgba(79, 70, 229, 0.1) 0%, rgba(79, 70, 229, 0.05) 100%); display: flex; align-items: center; justify-content: center; color: var(--primary); font-size: 30px; flex-shrink: 0;">
+                        <i class="fa-solid fa-briefcase"></i>
+                    </div>
+                    <div>
+                        <div style="font-size: 42px; font-weight: 900; color: var(--dark); line-height: 1;" id="stat-ofertas">0</div>
+                        <div style="color: var(--gray); font-size: 14px; font-weight: 600; margin-top: 5px;">Ofertas Publicadas</div>
+                    </div>
+                </div>
+                
+                <div onclick="mostrarSeccion('ofertas')" style="background: white; border-radius: 24px; padding: 30px; display: flex; align-items: center; gap: 20px; border: 1px solid #eaeaea; box-shadow: 0 10px 20px -5px rgba(0,0,0,0.02); transition: all 0.3s; cursor: pointer;" onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 20px 25px -5px rgba(0,0,0,0.05)'; this.style.borderColor='rgba(16, 185, 129, 0.2)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 10px 20px -5px rgba(0,0,0,0.02)'; this.style.borderColor='#eaeaea'">
+                    <div style="width: 70px; height: 70px; border-radius: 20px; background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(16, 185, 129, 0.05) 100%); display: flex; align-items: center; justify-content: center; color: var(--success); font-size: 30px; flex-shrink: 0;">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <div>
+                        <div style="font-size: 42px; font-weight: 900; color: var(--dark); line-height: 1;" id="stat-candidatos">0</div>
+                        <div style="color: var(--gray); font-size: 14px; font-weight: 600; margin-top: 5px;">Candidatos Totales</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Quick Link to Offers -->
+            <div style="margin-top: 40px; text-align: center;">
+                <button onclick="mostrarSeccion('ofertas')" style="background: white; border: 1px solid #eaeaea; padding: 15px 30px; border-radius: 12px; font-weight: 600; color: var(--dark); cursor: pointer; transition: all 0.2s;" onmouseover="this.style.borderColor='var(--primary)'; this.style.color='var(--primary)'" onmouseout="this.style.borderColor='#eaeaea'; this.style.color='var(--dark)'">Ver todas tus ofertas <i class="fa-solid fa-arrow-right" style="margin-left: 8px;"></i></button>
+            </div>
+        </div>
+
+        <!-- SECCION: OFERTAS -->
+        <div id="seccion-ofertas" class="dashboard-section">
+            <h2 style="font-size: 28px; color: var(--dark); border-bottom: 1px solid rgba(0,0,0,0.05); padding-bottom: 20px; margin: 0 0 30px 0;">Gestión de Ofertas</h2>
+            <div id="listaOfertas" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px;">
+                <p style="color: var(--gray); font-style: italic;">Cargando tus ofertas...</p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- Modal ATS (Visor de Candidatos) -->
+<div id="modalCandidatos" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1000; align-items: center; justify-content: center; padding: 20px;">
+    <div style="background: white; border-radius: 24px; width: 100%; max-width: 1200px; height: 90vh; box-shadow: 0 30px 60px -15px rgba(0,0,0,0.5); display: flex; flex-direction: column; overflow: hidden; animation: modalEnter 0.3s cubic-bezier(0.16, 1, 0.3, 1);">
+        <!-- Modal Header -->
+        <div style="padding: 20px 30px; border-bottom: 1px solid #eaeaea; display: flex; justify-content: space-between; align-items: center; background: #f8fafc; z-index: 10;">
+            <div>
+                <h2 style="font-size: 22px; margin: 0; color: var(--dark);" id="modal-titulo-oferta">Candidatos</h2>
+                <p style="margin: 5px 0 0; color: var(--gray); font-size: 14px;" id="modal-contador-candidatos">0 postulantes encontrados</p>
+            </div>
+            <button onclick="cerrarModalCandidatos()" style="background: white; border: 1px solid #eaeaea; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; font-size: 18px; color: var(--gray); cursor: pointer; transition: all 0.2s;" onmouseover="this.style.color='var(--danger)'; this.style.borderColor='var(--danger)'; this.style.transform='rotate(90deg)'" onmouseout="this.style.color='var(--gray)'; this.style.borderColor='#eaeaea'; this.style.transform='rotate(0deg)'"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        
+        <!-- Modal Body (2 columns) -->
+        <div style="display: flex; flex: 1; overflow: hidden; background: white;">
+            <!-- Left Column: List -->
+            <div style="width: 350px; border-right: 1px solid #eaeaea; overflow-y: auto; background: #fdfdfd; padding: 20px; z-index: 5;" id="lista-candidatos-sidebar">
+                <p style="color: var(--gray); text-align: center; margin-top: 50px;">Cargando candidatos...</p>
+            </div>
+            
+            <!-- Right Column: Details -->
+            <div style="flex: 1; overflow-y: auto; background: #f8fafc; padding: 40px;" id="detalle-candidato-panel">
+                <div style="display: flex; align-items: center; justify-content: center; height: 100%; color: var(--gray); flex-direction: column; gap: 15px; animation: slideInRight 0.5s ease-out;">
+                    <i class="fa-solid fa-magnifying-glass-chart" style="font-size: 64px; color: #cbd5e1;"></i>
+                    <p style="font-size: 18px; font-weight: 500;">Selecciona un candidato de la lista para analizar su perfil.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const user = SessionAPI.getSession();
+        if (!user || user.tipo !== 'empresa') {
+            window.location.href = '/login';
+            return;
+        }
+        document.getElementById('empresa-sidebar-name').innerText = user.nombre || 'Empresa';
+        document.getElementById('empresa-greeting-name').innerText = user.nombre || 'Empresa';
+        cargarOfertas(user.id);
+    });
+
+    function mostrarSeccion(seccionId) {
+        // Update Buttons
+        document.querySelectorAll('.sidebar-btn').forEach(btn => btn.classList.remove('active'));
+        document.getElementById(`btn-sec-${seccionId}`).classList.add('active');
+
+        // Update Sections
+        document.querySelectorAll('.dashboard-section').forEach(sec => {
+            sec.classList.remove('active');
+            // Hack to restart CSS animation
+            sec.style.animation = 'none';
+            sec.offsetHeight; /* trigger reflow */
+            sec.style.animation = null; 
+        });
+        document.getElementById(`seccion-${seccionId}`).classList.add('active');
+    }
+
+    async function cargarOfertas(empresaId) {
+        const contenedor = document.getElementById('listaOfertas');
+        
+        try {
+            const res = await fetch(`/api/ofertas`);
+            let ofertas = await res.json();
+            
+            ofertas = ofertas.filter(o => o.empresa_id === empresaId);
+            
+            // Animation counter helper
+            animateValue("stat-ofertas", 0, ofertas.length, 1000);
+            
+            try {
+                const postulacionesPromises = ofertas.map(o => 
+                    fetch(`/api/postulaciones/oferta/${o.id}`).then(r => r.ok ? r.json() : [])
+                );
+                const postulacionesResultados = await Promise.all(postulacionesPromises);
+                const totalCandidatos = postulacionesResultados.reduce((total, postulaciones) => total + (postulaciones.length || 0), 0);
+                animateValue("stat-candidatos", 0, totalCandidatos, 1000);
+            } catch (err) {
+                console.error("Error al cargar candidatos:", err);
+                document.getElementById('stat-candidatos').innerText = "0";
+            }
+            
+            if (ofertas.length === 0) {
+                contenedor.innerHTML = '<div style="grid-column: 1/-1; text-align: center; color: var(--gray); padding: 60px; background: white; border: 1px dashed #cbd5e1; border-radius: 20px;"><i class="fa-solid fa-folder-open" style="font-size: 48px; color: #cbd5e1; margin-bottom: 20px;"></i><h3 style="margin: 0 0 10px; color: var(--dark);">No tienes ofertas activas</h3><p style="margin: 0;">Es momento de crear tu primera vacante y encontrar al candidato ideal.</p></div>';
+                return;
+            }
+            
+            let html = '';
+            ofertas.forEach(o => {
+                const fecha = new Date(o.createdAt).toLocaleDateString('es-DO', { year: 'numeric', month: 'long', day: 'numeric' });
+                html += `
+                    <div style="background: white; border-radius: 20px; padding: 25px; border: 1px solid #eaeaea; transition: all 0.3s; position: relative; overflow: hidden; display: flex; flex-direction: column;" onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 20px 25px -5px rgba(0,0,0,0.05)'; this.style.borderColor='rgba(79, 70, 229, 0.3)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'; this.style.borderColor='#eaeaea';">
+                        <div style="position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: var(--primary);"></div>
+                        
+                        <div style="margin-bottom: 15px; flex-grow: 1;">
+                            <h3 style="font-size: 20px; color: var(--dark); margin: 0 0 10px; font-weight: 700; line-height: 1.3;">${o.titulo}</h3>
+                            <div style="display: flex; flex-direction: column; gap: 8px;">
+                                <div style="display: flex; align-items: center; color: var(--gray); font-size: 13px;">
+                                    <div style="width: 20px; color: #94a3b8;"><i class="fa-solid fa-money-bill-wave"></i></div>
+                                    <span>${o.salario || 'Salario a discutir'}</span>
+                                </div>
+                                <div style="display: flex; align-items: center; color: var(--gray); font-size: 13px;">
+                                    <div style="width: 20px; color: #94a3b8;"><i class="fa-regular fa-calendar"></i></div>
+                                    <span>Publicado: ${fecha}</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div style="display: flex; gap: 10px; align-items: center; margin-top: auto; border-top: 1px solid #f1f5f9; padding-top: 15px;">
+                            <a href="/ofertas/${o.id}" style="color: var(--gray); text-decoration: none; font-weight: 600; font-size: 13px; transition: color 0.2s; display: flex; align-items: center; gap: 5px; flex: 1;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='var(--gray)'"><i class="fa-regular fa-eye"></i> Público</a>
+                            
+                            <button onclick="abrirModalCandidatos(${o.id}, '${o.titulo.replace(/'/g, "\\'")}')" class="btn-submit" style="padding: 8px 16px; font-size: 13px; margin: 0; border-radius: 10px; display: flex; align-items: center; gap: 6px; flex: 2; justify-content: center;"><i class="fa-solid fa-users-viewfinder"></i> Candidatos</button>
+                        </div>
+                    </div>
+                `;
+            });
+            contenedor.innerHTML = html;
+        } catch (error) {
+            contenedor.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: var(--danger);">Error cargando tus ofertas.</p>';
+        }
+    }
+
+    // Number animation helper
+    function animateValue(id, start, end, duration) {
+        if (start === end) return;
+        let range = end - start;
+        let current = start;
+        let increment = end > start ? 1 : -1;
+        let stepTime = Math.abs(Math.floor(duration / range));
+        let obj = document.getElementById(id);
+        let timer = setInterval(function() {
+            current += increment;
+            obj.innerHTML = current;
+            if (current == end) {
+                clearInterval(timer);
+            }
+        }, stepTime);
+    }
+
+    let candidatosActuales = [];
+    let candidatoSeleccionado = null;
+
+    async function abrirModalCandidatos(ofertaId, tituloOferta) {
+        document.getElementById('modal-titulo-oferta').innerText = `Candidatos: ${tituloOferta}`;
+        document.getElementById('modal-contador-candidatos').innerText = "Cargando...";
+        document.getElementById('lista-candidatos-sidebar').innerHTML = '<p style="text-align:center; color:var(--gray); margin-top:50px;"><i class="fa-solid fa-spinner fa-spin"></i> Analizando datos...</p>';
+        document.getElementById('detalle-candidato-panel').innerHTML = '<div style="display: flex; align-items: center; justify-content: center; height: 100%; color: var(--gray); flex-direction: column; gap: 15px; animation: slideInRight 0.5s ease-out;"><i class="fa-solid fa-magnifying-glass-chart" style="font-size: 64px; color: #cbd5e1;"></i><p style="font-size: 18px; font-weight: 500;">Selecciona un candidato de la lista para analizar su perfil.</p></div>';
+        
+        document.getElementById('modalCandidatos').style.display = 'flex';
+
+        try {
+            const res = await fetch(`/api/postulaciones/oferta/${ofertaId}`);
+            if (!res.ok) throw new Error('Error en red');
+            candidatosActuales = await res.json();
+            
+            document.getElementById('modal-contador-candidatos').innerText = `${candidatosActuales.length} postulantes encontrados`;
+            renderizarListaCandidatos();
+        } catch (error) {
+            document.getElementById('lista-candidatos-sidebar').innerHTML = '<p style="color:var(--danger); text-align:center;">Error cargando candidatos.</p>';
+        }
+    }
+
+    function cerrarModalCandidatos() {
+        const modal = document.getElementById('modalCandidatos');
+        modal.style.opacity = '0';
+        setTimeout(() => {
+            modal.style.display = 'none';
+            modal.style.opacity = '1';
+            candidatosActuales = [];
+            candidatoSeleccionado = null;
+        }, 200);
+    }
+
+    function renderizarListaCandidatos() {
+        const sidebar = document.getElementById('lista-candidatos-sidebar');
+        if (candidatosActuales.length === 0) {
+            sidebar.innerHTML = '<div style="text-align:center; padding: 40px 20px;"><i class="fa-solid fa-inbox" style="font-size: 48px; color: #e2e8f0; margin-bottom: 15px;"></i><p style="color:var(--gray); margin:0;">Aún no hay postulaciones para esta oferta.</p></div>';
+            return;
+        }
+
+        let html = '';
+        candidatosActuales.forEach((p, index) => {
+            const t = p.Trabajador || p.Trabajadore;
+            const trabajadorInfo = t ? t : { nombre: 'Candidato Desconocido', profesion: '', cv_score: 0 };
+            
+            let badgeColor = '#94a3b8'; 
+            let badgeBg = '#f1f5f9';
+            if (trabajadorInfo.cv_score >= 80) { badgeColor = '#10b981'; badgeBg = '#ecfdf5'; }
+            else if (trabajadorInfo.cv_score >= 60) { badgeColor = '#f59e0b'; badgeBg = '#fffbeb'; }
+            else if (trabajadorInfo.cv_score > 0) { badgeColor = '#ef4444'; badgeBg = '#fef2f2'; }
+
+            let statusColor = 'var(--gray)';
+            let statusIcon = 'fa-circle-dot';
+            if (p.estado === 'Aprobado') { statusColor = 'var(--success)'; statusIcon = 'fa-circle-check'; }
+            if (p.estado === 'Rechazado') { statusColor = 'var(--danger)'; statusIcon = 'fa-circle-xmark'; }
+
+            // Staggered animation delay
+            const delay = index * 0.05;
+
+            html += `
+                <div onclick="mostrarDetalleCandidato(${index})" style="padding: 16px; border: 1px solid #eaeaea; border-radius: 16px; margin-bottom: 12px; cursor: pointer; transition: all 0.2s; background: white; animation: slideInRight 0.4s ease-out ${delay}s both;" onmouseover="this.style.borderColor='var(--primary)'; this.style.boxShadow='0 4px 12px rgba(79, 70, 229, 0.08)';" onmouseout="this.style.borderColor='#eaeaea'; this.style.boxShadow='none';">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px;">
+                        <h4 style="margin: 0; font-size: 15px; color: var(--dark); font-weight: 700; max-width: 70%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${trabajadorInfo.nombre}</h4>
+                        ${trabajadorInfo.cv_score ? `<span style="background: ${badgeBg}; color: ${badgeColor}; padding: 3px 8px; border-radius: 20px; font-size: 11px; font-weight: 800; border: 1px solid ${badgeColor}33; display: flex; align-items: center; gap: 4px;"><i class="fa-solid fa-bolt"></i> ${trabajadorInfo.cv_score}</span>` : ''}
+                    </div>
+                    <p style="margin: 0 0 12px; font-size: 12px; color: var(--gray); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${trabajadorInfo.profesion || 'Sin profesión registrada'}</p>
+                    <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed #eaeaea; padding-top: 10px;">
+                        <span style="font-size: 11px; color: ${statusColor}; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; display: flex; align-items: center; gap: 4px;"><i class="fa-solid ${statusIcon}"></i> ${p.estado}</span>
+                        <span style="font-size: 10px; color: #94a3b8;"><i class="fa-regular fa-clock"></i> ${new Date(p.fecha_postulacion).toLocaleDateString()}</span>
+                    </div>
+                </div>
+            `;
+        });
+        sidebar.innerHTML = html;
+    }
+
+    function mostrarDetalleCandidato(index) {
+        candidatoSeleccionado = index;
+        const p = candidatosActuales[index];
+        const t = p.Trabajador || p.Trabajadore;
+        const panel = document.getElementById('detalle-candidato-panel');
+        
+        if (!t) {
+            panel.innerHTML = '<p style="color:var(--danger); text-align:center;">Información del candidato no disponible.</p>';
+            return;
+        }
+
+        const habilidadesStr = t.habilidades || '';
+        const habilidadesHTML = habilidadesStr.split(',').filter(h=>h.trim()).map(h => `<span style="background: white; border: 1px solid rgba(79, 70, 229, 0.2); color: var(--primary); padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 600; box-shadow: 0 2px 4px rgba(79, 70, 229, 0.05);">${h.trim()}</span>`).join('') || '<span style="color: var(--gray); font-style: italic; font-size: 14px;">No especificó habilidades</span>';
+
+        const certsArr = t.certificados || [];
+        const certsHTML = Array.isArray(certsArr) && certsArr.length > 0 
+            ? certsArr.map(c => `<div style="display: flex; gap: 15px; align-items: center; padding: 15px; background: white; border-radius: 16px; border: 1px solid #eaeaea; margin-bottom: 12px; transition: transform 0.2s;" onmouseover="this.style.transform='translateX(5px)'" onmouseout="this.style.transform='translateX(0)'"><div style="color: var(--primary); font-size: 20px; background: rgba(79, 70, 229, 0.1); width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 10px;"><i class="fa-solid fa-graduation-cap"></i></div><div style="font-weight: 600; font-size: 14px; color: var(--dark);">${c}</div></div>`).join('') 
+            : '<p style="color: var(--gray); font-style: italic; font-size: 14px;">No especificó certificados</p>';
+
+        const evalIAHTML = t.cv_evaluation ? `
+            <div style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.05) 0%, rgba(16, 185, 129, 0.02) 100%); border: 1px solid rgba(16, 185, 129, 0.2); border-radius: 20px; padding: 30px; margin-top: 30px; position: relative; overflow: hidden;">
+                <div style="position: absolute; top: -20px; right: -20px; font-size: 100px; color: rgba(16, 185, 129, 0.05); pointer-events: none;"><i class="fa-solid fa-microchip"></i></div>
+                <h3 style="font-size: 18px; color: #059669; margin: 0 0 20px; display: flex; align-items: center; gap: 10px; position: relative; z-index: 1;"><i class="fa-solid fa-sparkles"></i> Insights de Inteligencia Artificial</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; position: relative; z-index: 1;">
+                    ${(t.cv_evaluation.suggestions || []).map(s => `<div style="background: white; padding: 20px; border-radius: 16px; border: 1px solid rgba(16, 185, 129, 0.1); font-size: 14px; color: #475569; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); line-height: 1.5;"><i class="fa-solid fa-check-circle" style="color: #10b981; margin-right: 8px;"></i> ${s}</div>`).join('')}
+                </div>
+            </div>
+        ` : '';
+
+        // Inject HTML and trigger animation
+        panel.innerHTML = `
+            <div style="background: white; border-radius: 24px; padding: 40px; box-shadow: 0 10px 30px -10px rgba(0,0,0,0.05); border: 1px solid #eaeaea; animation: slideInRight 0.4s cubic-bezier(0.16, 1, 0.3, 1);">
+                
+                <!-- Header Perfil -->
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 35px; flex-wrap: wrap; gap: 20px;">
+                    <div style="display: flex; gap: 20px; align-items: center;">
+                        <div style="width: 80px; height: 80px; border-radius: 24px; background: linear-gradient(135deg, var(--primary), var(--secondary)); display: flex; align-items: center; justify-content: center; color: white; font-size: 32px; font-weight: 800; box-shadow: 0 10px 20px -5px rgba(79, 70, 229, 0.4);">
+                            ${t.nombre.charAt(0).toUpperCase()}
+                        </div>
+                        <div>
+                            <h2 style="font-size: 32px; color: var(--dark); margin: 0 0 5px; font-weight: 800;">${t.nombre}</h2>
+                            <p style="font-size: 16px; color: var(--primary); margin: 0 0 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">${t.profesion || 'Profesión no especificada'}</p>
+                            
+                            <div style="display: flex; gap: 20px; color: var(--gray); font-size: 14px; font-weight: 500;">
+                                ${t.email ? `<div style="display: flex; align-items: center; gap: 6px;"><i class="fa-solid fa-envelope" style="color: #cbd5e1;"></i> ${t.email}</div>` : ''}
+                                ${t.telefono ? `<div style="display: flex; align-items: center; gap: 6px;"><i class="fa-solid fa-phone" style="color: #cbd5e1;"></i> ${t.telefono}</div>` : ''}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    ${t.cv_score ? `
+                    <div style="text-align: center; background: white; padding: 15px 25px; border-radius: 20px; border: 2px solid ${t.cv_score >= 80 ? '#10b981' : t.cv_score >= 60 ? '#f59e0b' : '#ef4444'}; box-shadow: 0 10px 20px -5px ${t.cv_score >= 80 ? 'rgba(16, 185, 129, 0.2)' : 'rgba(239, 68, 68, 0.2)'}; transform: rotate(3deg);">
+                        <div style="font-size: 11px; color: var(--gray); text-transform: uppercase; font-weight: 800; letter-spacing: 1px; margin-bottom: 2px;">IA Score</div>
+                        <div style="font-size: 38px; font-weight: 900; color: ${t.cv_score >= 80 ? '#10b981' : t.cv_score >= 60 ? '#f59e0b' : '#ef4444'}; line-height: 1;">${t.cv_score}<span style="font-size: 20px;">%</span></div>
+                    </div>
+                    ` : ''}
+                </div>
+                
+                <hr style="border: 0; border-top: 1px dashed #eaeaea; margin: 30px 0;">
+
+                <!-- Habilidades -->
+                <div style="margin-bottom: 35px;">
+                    <h3 style="font-size: 15px; color: var(--gray); margin: 0 0 15px; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 700;"><i class="fa-solid fa-bolt" style="color: var(--secondary); margin-right: 8px;"></i>Habilidades y Competencias</h3>
+                    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                        ${habilidadesHTML}
+                    </div>
+                </div>
+
+                <!-- Certificados -->
+                <div style="margin-bottom: 35px;">
+                    <h3 style="font-size: 15px; color: var(--gray); margin: 0 0 15px; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 700;"><i class="fa-solid fa-award" style="color: var(--secondary); margin-right: 8px;"></i>Certificaciones Verificadas</h3>
+                    ${certsHTML}
+                </div>
+
+                ${evalIAHTML}
+                
+                <hr style="border: 0; border-top: 1px solid #eaeaea; margin: 40px 0 30px;">
+                
+                <!-- Acciones ATS -->
+                <div style="display: flex; justify-content: space-between; align-items: center; background: #f8fafc; padding: 25px; border-radius: 20px; border: 1px solid #e2e8f0;">
+                    <div>
+                        <div style="font-size: 12px; color: var(--gray); margin-bottom: 5px; text-transform: uppercase; font-weight: 700; letter-spacing: 1px;">Estado del Proceso</div>
+                        <div style="font-size: 18px; font-weight: 800; display: flex; align-items: center; gap: 8px; color: ${p.estado === 'Aprobado' ? 'var(--success)' : p.estado === 'Rechazado' ? 'var(--danger)' : 'var(--dark)'};">
+                            <i class="fa-solid ${p.estado === 'Aprobado' ? 'fa-check-circle' : p.estado === 'Rechazado' ? 'fa-times-circle' : 'fa-clock'}"></i>
+                            ${p.estado === 'Aprobado' ? 'Candidato Aprobado' : p.estado === 'Rechazado' ? 'Candidato Descartado' : 'En Revisión'}
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 15px;">
+                        <button onclick="cambiarEstadoPostulacion(${p.id}, 'Rechazado')" style="background: white; color: var(--danger); border: 1px solid var(--danger); padding: 14px 28px; border-radius: 14px; font-weight: 700; font-size: 15px; cursor: pointer; transition: all 0.2s;" onmouseover="this.style.background='var(--danger)'; this.style.color='white'" onmouseout="this.style.background='white'; this.style.color='var(--danger)'"><i class="fa-solid fa-thumbs-down"></i> Descartar</button>
+                        
+                        <button onclick="cambiarEstadoPostulacion(${p.id}, 'Aprobado')" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; border: none; padding: 14px 28px; border-radius: 14px; font-weight: 700; font-size: 15px; cursor: pointer; transition: all 0.2s; box-shadow: 0 10px 20px -5px rgba(16, 185, 129, 0.4);" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 15px 25px -5px rgba(16, 185, 129, 0.5)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 10px 20px -5px rgba(16, 185, 129, 0.4)'"><i class="fa-solid fa-thumbs-up"></i> Aprobar</button>
+                    </div>
+                </div>
+
+            </div>
+        `;
+    }
+
+    async function cambiarEstadoPostulacion(postulacionId, nuevoEstado) {
+        try {
+            const res = await fetch(`/api/postulaciones/${postulacionId}/estado`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ estado: nuevoEstado })
+            });
+            if (res.ok) {
+                candidatosActuales[candidatoSeleccionado].estado = nuevoEstado;
+                renderizarListaCandidatos();
+                mostrarDetalleCandidato(candidatoSeleccionado);
+            } else {
+                alert("Error al actualizar el estado");
+            }
+        } catch (error) {
+            console.error(error);
+            alert("Error de conexión");
+        }
+    }
+</script>

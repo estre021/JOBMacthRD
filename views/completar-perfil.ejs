@@ -1,0 +1,177 @@
+<div class="container" style="padding-top: 80px; padding-bottom: 80px;">
+    <div style="text-align: center; margin-bottom: 50px;">
+        <h1 style="font-size: 48px; margin: 0 0 10px; font-weight: 900; background: linear-gradient(135deg, var(--primary), var(--secondary)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">Completa tu Perfil</h1>
+        <p style="font-size: 18px; color: var(--gray); font-weight: 500;">Paso obligatorio para acceder a las vacantes</p>
+    </div>
+    
+    <div class="formulario" style="max-width: 650px; margin: 0 auto; border: 1px solid rgba(255,255,255,0.8); box-shadow: 0 25px 50px -12px rgba(0,0,0,0.1);">
+        <h2 style="font-size: 26px; margin-bottom: 24px; display: flex; align-items: center; gap: 12px;">
+            <i class="fa-solid fa-user-check" style="color: var(--primary);"></i> Información de Trabajador
+        </h2>
+        <p style="color: var(--gray); margin-bottom: 30px; font-size: 15px; line-height: 1.6;">Para asegurar que las empresas puedan contactarte, necesitamos que completes estos datos fundamentales y subas tu CV actualizado.</p>
+
+        <form action="/api/completar-perfil" method="POST" enctype="multipart/form-data" id="profileForm">
+            <div class="campo">
+                <label for="cedula">Cédula *</label>
+                <input id="cedula" name="cedula" type="text" required placeholder="001-0000000-0">
+            </div>
+            
+            <div class="campo">
+                <label for="telefono">Teléfono de contacto *</label>
+                <input id="telefono" name="telefono" type="tel" required placeholder="809-000-0000">
+            </div>
+            
+            <div class="campo">
+                <label for="ubicacion">Ubicación *</label>
+                <input id="ubicacion" name="ubicacion" type="text" required placeholder="Santo Domingo, DN">
+            </div>
+            
+            <div class="campo">
+                <label for="profesion">Tu Profesión / Oficio *</label>
+                <input id="profesion" name="profesion" type="text" required placeholder="Desarrollador Web, Electricista, etc.">
+            </div>
+
+            <div class="campo">
+                <label for="idiomas">Idiomas</label>
+                <input id="idiomas" name="idiomas" type="text" placeholder="Español, Inglés, Portugués">
+            </div>
+
+            <div class="campo">
+                <label for="nivel_educativo">Nivel Educativo</label>
+                <input id="nivel_educativo" name="nivel_educativo" type="text" placeholder="Licenciatura, Técnico, Bachillerato">
+            </div>
+
+            <div class="campo">
+                <label for="portafolio_url">Portafolio / Sitio web</label>
+                <input id="portafolio_url" name="portafolio_url" type="url" placeholder="https://mi-portafolio.com">
+            </div>
+
+            <div class="campo">
+                <label for="habilidades">Habilidades (separadas por coma)</label>
+                <input id="habilidades" name="habilidades" type="text" placeholder="JavaScript, Excel, Ventas, Atención al Cliente">
+            </div>
+
+            <div class="campo">
+                <label for="certificados_text">Certificados y Licencias</label>
+                <textarea id="certificados_text" name="certificados_text" rows="3" placeholder="Nombre del certificado o licencia, separados por coma"></textarea>
+            </div>
+
+            <div class="campo">
+                <label for="experiencia">Años de Experiencia *</label>
+                <input id="experiencia" name="experiencia" type="number" min="0" required placeholder="Ej: 5">
+            </div>
+            
+            <div class="campo">
+                <label>Curriculum Vitae (PDF Obligatorio) *</label>
+                <div style="border: 2px dashed #cbd5e1; border-radius: 16px; padding: 30px; text-align: center; background: var(--light); transition: all 0.3s;" id="drop-zone">
+                    <i class="fas fa-file-pdf" style="font-size: 40px; color: var(--gray); margin-bottom: 15px;"></i>
+                    <div style="margin-bottom: 10px;">
+                        <label for="curriculum_pdf" style="color: var(--primary); font-weight: 600; cursor: pointer; text-decoration: underline;">Sube tu archivo</label>
+                        <input id="curriculum_pdf" name="curriculum_pdf" type="file" accept=".pdf" required style="display: none;">
+                        <span style="color: var(--gray);"> o arrastra y suelta</span>
+                    </div>
+                    <p id="file-name" style="font-size: 13px; color: var(--gray);">Solo archivos PDF hasta 5MB</p>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-submit" style="margin-top: 20px; width: 100%;">
+                Guardar y Continuar
+            </button>
+        </form>
+        <div id="mensajePerfil" style="margin-top: 20px;"></div>
+    </div>
+</div>
+
+<script>
+    const fileInput = document.getElementById('curriculum_pdf');
+    const fileNameDisplay = document.getElementById('file-name');
+    const dropZone = document.getElementById('drop-zone');
+
+    fileInput.addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            fileNameDisplay.textContent = file.name;
+            fileNameDisplay.style.color = 'var(--success)';
+            fileNameDisplay.style.fontWeight = '700';
+            dropZone.style.borderColor = 'var(--success)';
+            dropZone.style.background = 'rgba(16, 185, 129, 0.05)';
+        } else {
+            fileNameDisplay.textContent = 'Solo archivos PDF hasta 5MB';
+            fileNameDisplay.style.color = 'var(--gray)';
+            fileNameDisplay.style.fontWeight = '400';
+            dropZone.style.borderColor = '#cbd5e1';
+            dropZone.style.background = 'var(--light)';
+        }
+    });
+
+    // Drag and Drop support
+    dropZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropZone.style.borderColor = 'var(--primary)';
+        dropZone.style.background = 'rgba(79, 70, 229, 0.05)';
+    });
+
+    dropZone.addEventListener('dragleave', () => {
+        if (!fileInput.files.length) {
+            dropZone.style.borderColor = '#cbd5e1';
+            dropZone.style.background = 'var(--light)';
+        } else {
+            dropZone.style.borderColor = 'var(--success)';
+            dropZone.style.background = 'rgba(16, 185, 129, 0.05)';
+        }
+    });
+
+    dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        const files = e.dataTransfer.files;
+        if (files.length > 0 && files[0].type === 'application/pdf') {
+            fileInput.files = files;
+            // Trigger change event manually
+            fileInput.dispatchEvent(new Event('change'));
+        }
+    });
+
+    document.getElementById('profileForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const btn = this.querySelector('button[type="submit"]');
+        const originalText = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Procesando...';
+
+        const formData = new FormData(this);
+        
+        try {
+            const res = await fetch('/api/completar-perfil', {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'Accept': 'application/json'
+                }
+            });
+
+            const result = await res.json();
+
+            if (res.ok) {
+                // Actualizar sesión local
+                const user = SessionAPI.getSession();
+                user.perfil_completado = true;
+                SessionAPI.setSession(user);
+
+                mostrarNotificacion('¡Perfil analizado y completado con éxito!', 'exito');
+                
+                setTimeout(() => {
+                    window.location.href = '/dashboard';
+                }, 1500);
+            } else {
+                mostrarNotificacion(result.error || 'Error al completar perfil', 'error');
+                btn.disabled = false;
+                btn.innerHTML = originalText;
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            mostrarNotificacion('Error de conexión con el servidor', 'error');
+            btn.disabled = false;
+            btn.innerHTML = originalText;
+        }
+    });
+</script>

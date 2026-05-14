@@ -1,0 +1,155 @@
+<div class="container" style="padding-top: 60px; padding-bottom: 60px;">
+    <!-- Intro Step -->
+    <div class="formulario" id="introStep" style="max-width: 800px; margin: 0 auto; text-align: center; padding: 60px;">
+        <h1 style="font-size: 42px; margin-bottom: 20px; font-weight: 900; background: linear-gradient(135deg, var(--primary), var(--secondary)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">
+            ¡Hola, <span id="userNamePlaceholder"></span>!
+        </h1>
+        <p style="font-size: 20px; color: var(--gray); margin-bottom: 50px; font-weight: 500;">Estás a un paso de encontrar tu próximo gran desafío.</p>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; margin-bottom: 50px; text-align: left;">
+            <div style="background: var(--light); padding: 25px; border-radius: 20px; border: 1px solid rgba(0,0,0,0.03);">
+                <div style="width: 45px; height: 45px; background: white; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--primary); margin-bottom: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.05);"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                <h3 style="font-size: 16px; margin-bottom: 10px;">IA de Match</h3>
+                <p style="font-size: 14px; color: var(--gray); line-height: 1.5; margin: 0;">Nuestra IA analiza tu perfil para conectarte con las ofertas ideales.</p>
+            </div>
+            <div style="background: var(--light); padding: 25px; border-radius: 20px; border: 1px solid rgba(0,0,0,0.03);">
+                <div style="width: 45px; height: 45px; background: white; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--secondary); margin-bottom: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.05);"><i class="fa-solid fa-shield-check"></i></div>
+                <h3 style="font-size: 16px; margin-bottom: 10px;">Seguridad Total</h3>
+                <p style="font-size: 14px; color: var(--gray); line-height: 1.5; margin: 0;">Tus datos están protegidos y solo se comparten con empresas verificadas.</p>
+            </div>
+            <div style="background: var(--light); padding: 25px; border-radius: 20px; border: 1px solid rgba(0,0,0,0.03);">
+                <div style="width: 45px; height: 45px; background: white; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--success); margin-bottom: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.05);"><i class="fa-solid fa-bolt"></i></div>
+                <h3 style="font-size: 16px; margin-bottom: 10px;">Match Rápido</h3>
+                <p style="font-size: 14px; color: var(--gray); line-height: 1.5; margin: 0;">Aplica con un solo clic una vez tu perfil esté configurado.</p>
+            </div>
+        </div>
+        
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 20px;">
+            <button class="btn-submit" onclick="startQuiz()" style="padding: 18px 40px; font-size: 18px; width: auto;">Comenzar Análisis de IA</button>
+            <span style="color: var(--gray); font-size: 14px;">Solo tomará 2 minutos y nos ayudará a encontrarte mejores empleos.</span>
+        </div>
+    </div>
+
+    <!-- Quiz Step -->
+    <div class="formulario" id="quizFormContainer" style="display: none; max-width: 650px; margin: 0 auto; animation: fadeIn 0.5s ease-out;">
+        <h2 style="font-size: 28px; margin-bottom: 10px; display: flex; align-items: center; gap: 12px;">
+            <i class="fa-solid fa-brain" style="color: var(--primary);"></i> Perfil de Inteligencia Artificial
+        </h2>
+        <p style="color: var(--gray); margin-bottom: 35px; font-size: 16px;">Ayúdanos a entender tus metas para que nuestra IA trabaje por ti.</p>
+        
+        <form id="aiQuizForm">
+            <div class="campo">
+                <label>¿Cuál es tu rol o profesión principal? *</label>
+                <input type="text" name="profesion" required placeholder="Ej: Desarrollador Fullstack, Contador, etc.">
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div class="campo">
+                    <label>Años de experiencia *</label>
+                    <input type="number" name="experiencia" required min="0" placeholder="Ej: 5">
+                </div>
+                <div class="campo">
+                    <label>Nivel de inglés</label>
+                    <select name="ingles" style="width: 100%; padding: 12px; border-radius: 12px; border: 1px solid #ddd; font-family: inherit;">
+                        <option value="Basico">Básico</option>
+                        <option value="Intermedio">Intermedio</option>
+                        <option value="Avanzado">Avanzado / Nativo</option>
+                    </select>
+                </div>
+            </div>
+            <div class="campo">
+                <label>Habilidades clave (separadas por comas) *</label>
+                <input type="text" name="habilidades" required placeholder="Python, Liderazgo, Excel Avanzado...">
+            </div>
+            <div class="campo">
+                <label>Resumen de tus objetivos profesionales</label>
+                <textarea name="objetivos" rows="4" placeholder="Cuéntanos qué tipo de empresa buscas o cuáles son tus metas a corto plazo..."></textarea>
+            </div>
+            
+            <button type="submit" class="btn-submit" id="btnSubmitQuiz" style="margin-top: 25px; width: 100%; font-size: 18px; padding: 16px;">
+                Generar mi Perfil IA <i class="fa-solid fa-sparkles" style="margin-left: 8px;"></i>
+            </button>
+        </form>
+    </div>
+
+    <!-- Analyzing Step -->
+    <div class="formulario" id="analyzingScreen" style="display: none; max-width: 600px; margin: 0 auto; text-align: center; padding: 80px 40px;">
+        <div style="position: relative; width: 120px; height: 120px; margin: 0 auto 40px;">
+            <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 4px solid var(--light); border-radius: 50%;"></div>
+            <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 4px solid var(--primary); border-radius: 50%; border-top-color: transparent; animation: spin 1s linear infinite;"></div>
+            <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 40px; color: var(--primary);">
+                <i class="fa-solid fa-microchip"></i>
+            </div>
+        </div>
+        <h2 style="font-size: 24px; margin-bottom: 15px; color: var(--dark);">Analizando tu potencial...</h2>
+        <p style="color: var(--gray); font-size: 16px; margin-bottom: 40px;">Nuestra IA está procesando tus datos y comparándolos con las mejores ofertas disponibles.</p>
+        <div style="width: 100%; background: var(--light); border-radius: 20px; height: 12px; overflow: hidden; border: 1px solid rgba(0,0,0,0.05);">
+            <div id="aiProgressBar" style="width: 0%; height: 100%; background: linear-gradient(to right, var(--primary), var(--secondary)); transition: width 0.4s ease;"></div>
+        </div>
+    </div>
+</div>
+
+<style>
+    @keyframes spin { 100% { transform: rotate(360deg); } }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const user = SessionAPI.getSession();
+        if (user) {
+            document.getElementById('userNamePlaceholder').innerText = user.nombre;
+        } else {
+            window.location.href = '/login';
+        }
+    });
+
+    function startQuiz() {
+        document.getElementById('introStep').style.display = 'none';
+        document.getElementById('quizFormContainer').style.display = 'block';
+    }
+
+    document.getElementById('aiQuizForm').onsubmit = async (e) => {
+        e.preventDefault();
+        const data = Object.fromEntries(new FormData(e.target));
+        const user = SessionAPI.getSession();
+        
+        document.getElementById('quizFormContainer').style.display = 'none';
+        document.getElementById('analyzingScreen').style.display = 'block';
+        
+        let progress = 0;
+        const bar = document.getElementById('aiProgressBar');
+        const interval = setInterval(() => {
+            if (progress < 92) {
+                progress += Math.random() * 8;
+                bar.style.width = progress + '%';
+            }
+        }, 400);
+        
+        try {
+            const res = await fetch(`/api/trabajadores/${user.id}/quiz`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+            
+            const result = await res.json();
+            clearInterval(interval);
+            bar.style.width = '100%';
+            
+            if (res.ok) {
+                setTimeout(() => {
+                    window.location.href = '/dashboard';
+                }, 1000);
+            } else {
+                mostrarNotificacion('Error: ' + result.error, 'error');
+                document.getElementById('analyzingScreen').style.display = 'none';
+                document.getElementById('quizFormContainer').style.display = 'block';
+            }
+        } catch (error) {
+            clearInterval(interval);
+            mostrarNotificacion('Error de conexión', 'error');
+            document.getElementById('analyzingScreen').style.display = 'none';
+            document.getElementById('quizFormContainer').style.display = 'block';
+        }
+    };
+</script>
